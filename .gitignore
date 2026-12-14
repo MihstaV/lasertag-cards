@@ -1,0 +1,5 @@
+.test-tmp/
+tests/*.png
+tests/backup-test.json
+node_modules/
+*.zip

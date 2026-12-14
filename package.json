@@ -1,0 +1,11 @@
+{
+  "name": "gornyy-kot",
+  "version": "1.16.9",
+  "private": true,
+  "scripts": {
+    "start": "node serve.cjs",
+    "test": "node --test tests/core.test.cjs tests/analysis.test.cjs tests/life.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:exports": "node tests/exports.cjs"
+  }
+}

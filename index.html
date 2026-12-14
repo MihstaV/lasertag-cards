@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Горный Кот — генератор карточек игроков</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+
+<div class="app">
+
+  <section class="sec on" data-s="home">
+    <div class="col one">
+      <div class="homehead">
+        <img id="homeLogo" alt="">
+        <div><b>ГОРНЫЙ КОТ</b><span id="verHome">ЛАЗЕРТАГ · БАТУМИ</span></div>
+      </div>
+      <div id="homeCurrent"></div>
+
+      <button class="btn primary big" id="btnNewGame">Добавить игру</button>
+      <div class="row2" style="margin-top:8px">
+        <button class="btn ghost" id="btnHomeJson">Загрузить JSON</button>
+        <button class="btn ghost" id="btnHomeXlsx">Загрузить .xlsx</button>
+        <button class="btn ghost" id="btnHomeEmpty">Пустая игра</button>
+      </div>
+      <button class="btn" data-go="teams" style="margin-top:8px">Поделить на команды</button>
+
+      <div class="homestats" id="homeStats"></div>
+
+      <h3>ПОСЛЕДНИЕ ИГРЫ</h3>
+      <div class="arclist" id="homeGames"></div>
+
+      <h3>КУДА ДАЛЬШЕ</h3>
+      <div class="row2">
+        <button class="btn" data-go="period">Итоги периода</button>
+        <button class="btn" data-go="players">Игроки</button>
+      </div>
+      <div class="row2" style="margin-top:8px">
+        <button class="btn ghost" data-go="arc">Архив и сервер</button>
+        <button class="btn ghost" id="btnHomeShare">Открыть страницу игроков ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-s="game">
+    <!-- шапка игры: выход, сохранение и все вкладки игры в одной строке -->
+    <div class="gamehead" id="gameHead">
+      <div class="ghrow">
+        <button class="ghback" id="btnGameExit" title="Закрыть игру; если есть несохранённые правки — спросит">← Выйти</button>
+        <div class="ghtitle"><b id="ghTitle">Игра</b><span><i class="dotst" id="ghDot"></i><em id="ghText"></em></span></div>
+        <button class="ghsave" id="btnGameSave">Сохранить</button>
+      </div>
+      <div class="gtabs" id="gtabs">
+        <button class="gtab" data-g="data">Данные</button>
+        <button class="gtab on" data-g="card">Карточки</button>
+        <button class="gtab" data-g="summary">Итоги</button>
+        <button class="gtab" data-g="sheet">Награды</button>
+        <button class="gtab" data-g="rounds">Раунды</button>
+      </div>
+    </div>
+    <div class="gamegrid" id="gameGrid" data-m="card">
+      <div class="col left">
+    <div class="brand">
+      <img id="brandLogo" alt="">
+      <b>ГОРНЫЙ КОТ<span id="verLeft">ГЕНЕРАТОР КАРТОЧЕК</span></b>
+    </div>
+
+    <h3>ДАННЫЕ</h3>
+    <button class="btn" id="btnJson">Загрузить JSON новой статистики</button>
+    <button class="btn ghost" id="btnPdf">Загрузить PDF-отчёт лазертага</button>
+    <button class="btn ghost" id="btnXlsx">Загрузить свою таблицу .xlsx</button>
+    <button class="btn ghost" id="btnExport">Выгрузить данные в .xlsx</button>
+    <button class="btn ghost" id="btnRecalc">Пересчитать заново · сброс ручных правок</button>
+    <label class="check"><input type="checkbox" id="evenAwards"> Равномерное распределение</label>
+    <label class="check"><input type="checkbox" id="oneAward"> Не более 1 в руки</label>
+    <label class="check"><input type="checkbox" id="deserved" checked> Выдавать заслуженные</label>
+    <p class="hint">Награда уходит следующему игроку по тому же показателю, но не дальше третьего места.
+    Если свободных в тройке нет, достаётся тому из них, у кого наград меньше.<br><br>
+    «Заслуженные»: если медаль ушла не первому, настоящий лидер по этому показателю тоже получит её
+    на свою карточку. В листе наград и в тексте для Телеграма остаётся только тот, кому она выдана.</p>
+    <p class="hint">PDF из конфигуратора разбирается сам: игроки, статистика, награды и дата.
+    K/D в отчёте нет — считается из убийств и смертей.</p>
+    <div class="field" style="margin-top:8px"><label>ИГРА</label><select id="gameSel"></select></div>
+
+    <h3>ИГРОКИ ЭТОЙ ИГРЫ</h3>
+    <div class="row2">
+      <button class="btn ghost" id="btnAdd">+ Игрок</button>
+      <button class="btn ghost" id="btnMerge">Объединить</button>
+    </div>
+    <div id="mergeHint" class="hint hidden" style="margin:8px 0">
+      Отметьте строки одного человека в списке ниже, затем выберите, как он играл.</div>
+    <div class="field" style="margin-top:8px"><input id="pSearch" placeholder="Поиск по имени или ID"></div>
+    <div class="plist" id="plist"><div class="empty">Загрузите отчёт или добавьте игрока вручную.</div></div>
+    <div id="mergeBar" class="hidden">
+      <button class="btn" id="btnMergeSum">Играл по очереди · сложить всё</button>
+      <button class="btn" id="btnMergeMax">Играл сразу двумя · смерти по максимуму</button>
+      <button class="btn ghost" id="btnMergeCancel">Отмена</button>
+    </div>
+
+    <h3>ПАРАМЕТРЫ ИГРЫ</h3>
+    <div class="grid2">
+      <div class="field"><label>ТИП</label>
+        <select id="gKind"><option value="open">Открытая</option><option value="private">Приватная</option></select>
+      </div>
+      <div class="field"><label>ЧАСОВ</label><input id="gHours"></div>
+    </div>
+    <div class="field"><label>ЛОКАЦИЯ</label>
+      <select id="gPlace"><option>Legendary</option><option>Crystal Trout</option><option value="">Другая…</option></select>
+      <input id="gPlaceOther" class="hidden" placeholder="Название локации">
+    </div>
+    <div class="field"><label>ДАТА ИГРЫ</label><input id="gDate2" placeholder="05.09.2026"></div>
+    <div class="grid2">
+      <div class="field"><label>КОЭФФ. КРАСНЫХ</label><input id="cfRed"></div>
+      <div class="field"><label>КОЭФФ. ЗЕЛЁНЫХ</label><input id="cfGreen"></div>
+      <div class="field"><label>КОЭФФ. ЖЁЛТЫХ</label><input id="cfYellow"></div>
+      <div class="field"><label>КОЭФФ. СИНИХ</label><input id="cfBlue"></div>
+    </div>
+    <button class="btn" id="btnRecalc2">Пересчитать рейтинг и награды</button>
+    <p class="hint">Множитель рейтинга команды, обычно 1. После любой правки цифр или
+    коэффициента нажмите пересчёт — рейтинг, места и награды обновятся.</p>
+
+    <label class="check"><input type="checkbox" id="gCmpGame" checked> Игроку видно сравнение со средним по этой игре</label>
+    <label class="check"><input type="checkbox" id="gCmpAll" checked> Игроку доступно сравнение со всеми играми такого типа</label>
+    <p class="hint">Это про страницу, которая открывается по ссылке. Второй блок там свёрнут —
+    игрок раскрывает его сам.<br><br>
+    Приватные игры в общий рейтинг не идут и списком никому не видны —
+    только по личной ссылке из «Архива».</p>
+
+      </div>
+  <div class="col mid">
+    <div class="stagehost" id="hostGame">
+    <div id="stageBlock">
+    <div class="whatis" id="whatis">—</div>
+    <div class="gameline" id="gameLine"></div>
+    <div class="playerline" id="playerLine"></div>
+    <div class="savebar" id="saveBar">
+      <i class="dotst" id="saveDot"></i>
+      <span id="saveText">Игра не сохранена в архив</span>
+      <button id="btnQuickSave">Сохранить</button>
+      <button id="btnCloseGame" title="Закончить работу с этой игрой, ничего не отправляя">Закрыть</button>
+    </div>
+    <button class="btn ghost" id="btnViewPlayers">Открыть страницу игроков ↗</button>
+<div id="bindWarn" class="warnline" hidden></div>
+<div id="playerBinding" class="binding"></div>
+<div class="tabs">
+      <div class="tab on" data-v="card">Карточка игрока</div>
+      <div class="tab" data-v="summary">Итоги игры</div>
+      <div class="tab" data-v="sheet">Лист наград</div>
+      <div class="tab" data-v="rounds">Раунды</div>
+    </div>
+    <div class="stage"><canvas id="preview" width="1080" height="1920"></canvas></div>
+    <div class="navbar" id="navbar">
+      <button class="btn nav" id="btnPrev">‹</button>
+      <div class="navname" id="navName">—</div>
+      <button class="btn nav" id="btnNext">›</button>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="btnPng">Скачать PNG</button>
+      <button class="btn" id="btnAll">Скачать всё</button>
+      <button class="btn" id="btnPhotoTop">Заменить фото</button>
+      <button class="btn ghost" id="btnUndo">Отменить</button>
+    </div>
+    <div id="roundReport" class="roundrep hidden"></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="col right">
+    <button class="btn ghost editToggle" id="btnEdit">Редактировать ▾</button>
+    <div id="editBody">
+
+    <!-- редактор карточки -->
+    <div id="edCard">
+      <h3>КАРТОЧКА</h3>
+      <div class="field"><label>ИМЯ</label><input id="fName"></div>
+      <div class="grid2">
+        <div class="field"><label>МЕСТО</label><input id="fPlace" type="number" min="1" max="99"></div>
+        <div class="field"><label>ID</label><input id="fId"></div>
+      </div>
+      <div class="field"><label>ТИП ОРУЖИЯ</label><input id="fWeapon" placeholder="Если указан в отчёте или известен"></div>
+      <div class="field"><label>ДАТА</label><input id="fDate" placeholder="05.09.2026"></div>
+      <div class="field"><label>КОМАНДА</label><div class="teamrow" id="teams"></div></div>
+
+      <h3>СТАТИСТИКА</h3>
+      <div class="grid2">
+        <div class="field"><label>РЕЙТИНГ</label><input id="s_rating"></div>
+        <div class="field"><label>ТОЧНОСТЬ, %</label><input id="s_acc"></div>
+        <div class="field"><label>ВЫСТРЕЛЫ</label><input id="s_shots"></div>
+        <div class="field"><label>УБИЙСТВА</label><input id="s_kills"></div>
+        <div class="field"><label>СМЕРТИ</label><input id="s_deaths"></div>
+        <div class="field"><label>K/D</label><input id="s_kd"></div>
+        <div class="field"><label>УРОН НАНЕСЁН</label><input id="s_dmg"></div>
+        <div class="field"><label>УРОН ПОЛУЧЕН</label><input id="s_taken"></div>
+      </div>
+      <div class="grid2" id="grpFlags">
+        <div class="field"><label>ФЛАГОВ ВЗЯЛ</label><input id="s_flags"></div>
+        <div class="field"><label>ФЛАГОВ ДОНЁС</label><input id="s_flagsIn"></div>
+      </div>
+      <div class="grid2" id="grpPoints">
+        <div class="field"><label>ТОЧЕК ПЕРЕХВАТИЛ</label><input id="s_pts"></div>
+        <div class="field"><label>БЫЛ У ТОЧКИ ПРИ ПЕРЕХВАТЕ</label><input id="s_ptsNear"></div>
+      </div>
+      <div class="grid2" id="grpFriendly">
+        <div class="field"><label>УРОН ПО СВОИМ</label><input id="s_fDmg"></div>
+        <div class="field"><label>УБИЙСТВ СВОИХ</label><input id="s_fKills"></div>
+      </div>
+      <div class="grid2" id="grpStreak">
+        <div class="field"><label>МУЛЬТИКИЛЛ ЗА ЖИЗНЬ</label><input id="s_streak"></div>
+      </div>
+      <p class="hint" id="extraHint">Флаги, точки, огонь по своим и серия убийств приходят из новой
+      статистики. Пустые разделы приложение не показывает.</p>
+
+      <h3>НАГРАДЫ</h3>
+      <div id="awards"></div>
+      <button class="btn ghost" id="btnAward">+ Награда</button>
+      <label class="check"><input type="checkbox" id="fShowNote"> Показывать, за что дана награда</label>
+      <label class="check"><input type="checkbox" id="fShowFoes" checked> Показывать личные счёты</label>
+      <label class="check"><input type="checkbox" id="fShowAwards" checked> Показывать награды</label>
+      <label class="check"><input type="checkbox" id="fExclude"> Вне общих результатов (босс, инструктор)</label>
+      <p class="hint">Карточка и личные счёты остаются, урон по нему у всех засчитан. Но в итогах игры,
+      в наградах и в зачёте за период его нет.</p>
+
+      <h3>ФОТО НА КАРТОЧКЕ</h3>
+      <button class="btn" id="btnPhoto1">Заменить фото</button>
+      <button class="btn ghost hidden" id="btnPhotoUnlock">Подвинуть фото</button>
+      <div class="slider" id="zoomRow" style="margin-top:10px"><span>МАСШТАБ</span><input type="range" id="fZoom" min="0.3" max="3.5" step="0.01"></div>
+      <div class="field"><label>ЧЕМ ЗАПОЛНИТЬ ПУСТОТУ ВОКРУГ ФОТО</label>
+        <select id="fBg">
+          <option value="blur">Размытое фото</option>
+          <option value="gradient">Свечение цвета команды</option>
+          <option value="black">Чёрный</option>
+        </select>
+      </div>
+      <details class="photo-source"><summary>Фото из общей карточки</summary><button class="btn ghost" id="btnProfilePhotoToGame">Подставить фото из карточки за всё время</button><p class="hint">Заменит фото только в этой игре.</p></details>
+      <p class="hint" id="photoHint">Двигать фото — перетаскиванием прямо по карточке, масштаб — колесом мыши
+      или двумя пальцами. После сохранения в архив фото обрежется по карточке и закрепится,
+      чтобы не съезжало от случайного движения.</p>
+
+      <h3>ОФОРМЛЕНИЕ</h3>
+      <label class="check"><input type="checkbox" id="fLogo" checked> Логотип и дата в шапке</label>
+      <label class="check"><input type="checkbox" id="fFooter" checked> Нижняя строка клуба</label>
+      <button class="btn ghost" id="btnLogo" style="margin-top:8px">Заменить логотип</button>
+    </div>
+
+    <!-- редактор итогов -->
+    <div id="edSummary" class="hidden">
+      <h3>ИТОГИ ИГРЫ</h3>
+      <div class="field"><label>ЗАГОЛОВОК</label><input id="gTitle"></div>
+      <div class="field"><label>ДАТА</label><input id="gDate"></div>
+      <div class="field"><label>ПОДПИСЬ ПОД СЧЁТОМ</label><input id="gMode" placeholder="Контрольные точки"></div>
+
+
+      <h3>КОМАНДЫ И СЧЁТ</h3>
+      <div id="teamPick"></div>
+      <div id="teamScores" class="grid2"></div>
+      <p class="hint">Отметьте команды, которые играли — от двух до четырёх.</p>
+
+      <!-- раунды есть только у одной игры: в итогах периода этот блок скрыт -->
+      <div class="live-only">
+      <h3>РАУНДЫ</h3>
+      <div id="rounds"></div>
+      <button class="btn ghost" id="btnRound">+ Раунд</button>
+      </div>
+
+      <label class="check"><input type="checkbox" id="gHasFlags"> В игре были флаги</label>
+      <p class="hint">Включите, если флаги были, а статистика по ним вводится руками —
+      тогда в карточках появятся поля «взял» и «донёс». Из нового JSON это включается само.
+      Флаги идут в рейтинг: взял +0,2, донёс +0,8. Контрольные точки (из JSON читалки 0.15 и новее):
+      перехватил +0,6, был рядом при перехвате, но перехватил не он, +0,2.</p>
+
+      <div class="live-only">
+      <h3>ОГОНЬ ПО СВОИМ</h3>
+      <label class="check"><input type="checkbox" id="ffNoTaken"> Убрать из статистики смерти и полученный урон от своих</label>
+      <label class="check"><input type="checkbox" id="ffNoDealt"> Убрать из статистики убийства и нанесённый урон по своим</label>
+      <label class="check"><input type="checkbox" id="ffMinus"> Вычитать из рейтинга убийства и нанесённый урон по своим</label>
+      <label class="check"><input type="checkbox" id="ffFlag"> Правила флагоносца в рейтинге</label>
+      <label class="check"><input type="checkbox" id="ffPoint"> Правила перехвата точки в рейтинге</label>
+      <label class="check"><input type="checkbox" id="ffStrong"> Урон по сильным соперникам дороже, по слабым дешевле</label>
+      <p class="hint">«Вычитать»: убитый свой — минус одно убийство в рейтинге, урон по своим — минус к нанесённому.
+      Флагоносец: урон, полученный с флагом, снижает рейтинг вдвое слабее; урон по чужому флагоносцу и его убийство засчитываются в рейтинг вдвойне.
+      Флаг у игрока — от взятия до донесения, смерти, лечения или возвращения в игру.
+      Перехват точки: урон, полученный перехватившим за 1,5 секунды до перехвата и 1 секунду после, рейтинг не снижает;
+      урон по нему в это время засчитывается в рейтинг вдвойне.
+      Сильные и слабые соперники: урон по каждому сопернику в рейтинге умножается на его вес — корень из отношения
+      его среднего рейтинга за последние 10 игр к среднему рейтингу всех игроков во всех играх, от 0,5 до 1,5.
+      Соперник вдвое слабее среднего — ×0,71, вдвое сильнее — ×1,41, рейтинг 20 и ниже — ×0,5. Потом множители
+      выравниваются по игре, поэтому в среднем рейтинг не меняется: кто бил сильных, получает больше, кто бил слабых — меньше.
+      Только в открытых играх: включено у новых игр с V1.16.8, у игр, загруженных раньше, рейтинг остаётся прежним. Нужен JSON с событиями.
+      Цифры на карточке это не меняет. Смерти и урон от своих есть только в JSON с событиями.</p>
+
+      <h3>ПУЛЬТ И ГРАНАТЫ</h3>
+      <label class="check"><input type="checkbox" id="admDeaths"> Засчитывать смерти от пульта и гранат</label>
+      <label class="check"><input type="checkbox" id="admTaken"> Засчитывать урон от пульта и гранат</label>
+      <p class="hint">Убийство с пульта, гранатой или боссом во время боя — смерть без убийцы, а здоровье,
+      которое оставалось у игрока, — полученный урон. Так считает читалка 0.16 и новее, если в ней включена галочка
+      «Пульт и гранаты в бою — смерть». Убийства пультом в последние 20 секунд боя, когда админ заканчивает раунд,
+      не засчитываются никогда. Пульт и гранату автоматы записывают одинаково, поэтому отдельно их не отличить.
+      Урон есть только в JSON с событиями.</p>
+      </div>
+
+      <h3>ЧТО ПОКАЗЫВАТЬ</h3>
+      <label class="check"><input type="checkbox" id="gShowScore" checked> Общий счёт</label>
+      <label class="check live-only"><input type="checkbox" id="gShowRounds" checked> Раунды</label>
+      <label class="check"><input type="checkbox" id="gShowSum" checked> Сумма рейтинга команд</label>
+      <label class="check"><input type="checkbox" id="gShowTable" checked> Таблица игроков</label>
+    </div>
+
+    <!-- редактор листа наград -->
+    <div id="edSheet" class="hidden">
+      <h3>ЛИСТ НАГРАД</h3>
+      <button class="btn" id="btnEditSheet">Редактор наград</button>
+      <div class="field"><label>ЗАГОЛОВОК</label><input id="aTitle"></div>
+      <div class="field"><label>ПОДЗАГОЛОВОК</label><input id="aSub"></div>
+      <button class="btn" id="btnCollect">Собрать награды из карточек</button>
+      <p class="hint">Соберёт все награды всех игроков. Дальше правьте здесь — на карточках останется как было.</p>
+
+      <h3>НАГРАДЫ НА ЛИСТЕ</h3>
+      <div id="sheetList"></div>
+      <button class="btn ghost" id="btnSheetAdd">+ Награда</button>
+    </div>
+    </div>
+
+  </div>
+    </div>
+  </section>
+
+  <section class="sec" data-s="players">
+    <div class="col one">
+      <div id="apProfile" class="hidden">
+        <div class="back2" id="apBack">← ко всем игрокам</div>
+        <h2 class="pname" id="apName">—</h2>
+        <div class="grid2">
+          <div class="field"><label>ПЕРИОД</label><select id="profPeriod"></select></div>
+          <div class="field"><label>КАКИЕ ИГРЫ</label>
+            <select id="profKind">
+              <option value="open">Открытые</option>
+              <option value="private">Приватные</option>
+              <option value="any">Все вместе</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid2 hidden" id="profCustom">
+          <div class="field"><label>С ДАТЫ</label><input id="profFrom" placeholder="01.09.2026"></div>
+          <div class="field"><label>ПО ДАТУ</label><input id="profTo" placeholder="30.09.2026"></div>
+        </div>
+        <div class="arcinfo" id="profInfo"></div>
+        <div id="profBox"></div><div id="profEarned"></div><div id="profGraph"></div><section id="profExchanges" class="exchange-history"></section>
+        <div class="stagehost" id="hostPlayer"></div>
+
+        <h3>ПОДРОБНО</h3>
+        <div class="arcinfo" id="profCompare"></div>
+        <div id="profStats"></div>
+
+        <h3>ЕГО ИГРЫ</h3>
+        <div class="plist" id="profGames"></div>
+      </div>
+
+      <div id="apBrowse">
+      <h3>ВСЕ ИГРОКИ ИЗ АРХИВА</h3>
+      <div class="field"><input id="aSearch" placeholder="Поиск по имени"></div>
+      <div class="arcinfo" id="apInfo"></div>
+      <div class="plist" id="apList"></div>
+      <p class="hint">Здесь все, кто когда-либо играл. Нажмите на человека — откроется его
+      последняя игра с выбранной карточкой. Список игроков текущей игры живёт в разделе «Игра».</p>
+
+      </div>
+
+      <h3>ПРОФИЛИ</h3>
+      <div class="arcinfo" id="plInfo"></div>
+      <button class="btn ghost" id="btnPlSync">Обновить привязки по именам</button>
+      <button class="btn ghost" id="btnPlTwins">Найти и объединить тёзок</button>
+      <button class="btn ghost" id="btnPlEmpty">Удалить профили без игр</button>
+      <p class="hint">Профиль хранит человека, а не ник. Переименование не ломает историю:
+      прежние имена остаются и продолжают узнаваться в старых отчётах.
+      В приватных играх профили не ведутся — там каждый раз новые люди.</p>
+
+      <h3>ФОТОАЛЬБОМ</h3>
+      <div class="arcinfo" id="photoInfo"></div>
+      <button class="btn ghost" id="btnPhotoBake">Обрезать фото по карточкам</button>
+      <button class="btn ghost" id="btnPhotoClear">Удалить фото с этого устройства</button>
+      <p class="hint">Фотографии игроков сохраняются сами и подставляются в новые открытые игры
+      по имени. Хранятся в памяти браузера.</p>
+    </div>
+  </section>
+
+  <section class="sec" data-s="arc">
+    <div class="col one">
+    <h3>АРХИВ ИГР</h3>
+    <button class="btn" id="btnArcAdd">Сохранить игру в архив</button>
+    <div class="arcinfo" id="arcInfo">Архив пуст</div>
+    <input id="arcSearch" placeholder="Поиск по дате, площадке или игроку" aria-label="Поиск в архиве"><div class="arclist" id="arcList"></div>
+    <button class="btn ghost" id="btnArcDel">Удалить открытую игру из архива</button>
+    <div class="row2" style="margin-top:8px">
+      <button class="btn ghost" id="btnArcExport">Скачать полную копию</button>
+      <button class="btn ghost" id="btnArcImport">Загрузить архив</button>
+    </div>
+    <p class="hint">Нажмите на игру в списке — она откроется в разделе «Игра», правьте что нужно
+    и нажмите «Обновить». Изменится та же запись, а не появится новая.</p>
+    <p class="hint">Архив лежит в памяти браузера. Скачивайте копию время от времени —
+    она же понадобится, когда сделаем общий рейтинг на сайте.</p>
+
+    <h3>ОБЩАЯ БАЗА</h3>
+    <div class="arcinfo" id="fbInfo">Подключаюсь…</div>
+    <div id="fbLoginBox">
+      <div class="field"><label>ПОЧТА</label><input id="fbMail" type="email" autocomplete="username"></div>
+      <div class="field"><label>ПАРОЛЬ</label><input id="fbPass" type="password" autocomplete="current-password"></div>
+      <button class="btn" id="btnFbLogin">Войти как ведущий</button>
+    </div>
+    <div id="fbSyncBox" class="hidden">
+      <button class="btn" id="btnFbPush">Выгрузить архив на сервер</button>
+      <button class="btn ghost" id="btnFbPull">Забрать с сервера</button>
+      <button class="btn ghost" id="btnFbLogout">Выйти</button>
+    </div>
+
+          <button class="btn hidden" id="btnInstall">Установить приложение</button>
+    </div>
+  </section>
+
+  <section class="sec" data-s="period">
+    <div class="gamegrid two">
+      <div class="col left">
+    <h3>ЧТО ПОКАЗЫВАЕМ</h3>
+    <div class="field"><label>ПЕРИОД</label>
+      <select id="period">
+        <option value="month">Результаты месяца</option>
+        <option value="previous-month">Результаты прошлого месяца</option>
+        <option value="3m">Результаты сезона</option>
+        <option value="all">За всё время</option>
+      </select>
+    </div>
+    <div class="field"><label>КАКИЕ ИГРЫ СЧИТАТЬ</label>
+      <select id="periodKind">
+        <option value="open">Только открытые</option>
+        <option value="private">Только приватные</option>
+        <option value="any">Все подряд</option>
+      </select>
+    </div>
+    <div class="arcinfo" id="periodInfo"></div>
+
+      <h3>НАСТРОЙКИ ЗАЧЁТА</h3>
+      <div class="field"><label>НЕ ВЫДАВАТЬ НАГРАДЫ (ИМЕНА ЧЕРЕЗ ЗАПЯТУЮ)</label>
+        <input id="noAwards" placeholder="Михста, Близнецы"></div>
+      <div class="field"><label>СКОЛЬКО ИГРОКОВ В ТАБЛИЦЕ</label><input id="topN" type="number" min="3" max="50"></div>
+      <div class="grid3">
+        <div class="field"><label>ИГР ДЛЯ МЕСЯЦА</label><input id="minMonth" type="number" min="1" max="20"></div>
+        <div class="field"><label>ДЛЯ СЕЗОНА</label><input id="minSeason" type="number" min="1" max="40"></div>
+        <div class="field"><label>ЗА ВСЁ ВРЕМЯ</label><input id="minAll" type="number" min="1" max="60"></div>
+      </div>
+      <p class="hint">Инструкторы и сотрудники в списке исключений попадают в таблицу,
+      но награды и бонусы им не достаются. Порог по играм работает так же: человек
+      остаётся в рейтинге, но на награды периода не претендует, если отыграл меньше.</p>
+
+      <h3>ТЕКСТ ДЛЯ ТЕЛЕГРАМА</h3>
+      <button class="btn" id="btnTgText">Собрать итоги периода</button>
+      <button class="btn" id="btnPeriodAwards">Редактор наград периода</button>
+      <textarea id="tgOut" class="tgout" rows="14" placeholder="Нажмите кнопку — текст появится здесь"></textarea>
+      <div class="row2">
+        <button class="btn ghost" id="btnTgCopy">Скопировать</button>
+        <button class="btn ghost" id="btnTgBonus">Бонусы за награды</button>
+      </div>
+
+      <h3>ССЫЛКА</h3>
+      <button class="btn" id="btnShare">Ссылка для игроков</button>
+      <p class="hint">Общая ссылка показывает только открытые игры: топ за месяц, за сезон
+      и за всё время, карточка каждого игрока с историей.<br><br>
+      Приватные игры в общий зачёт не попадают и списком никому не видны. На каждую из них
+      есть своя ссылка — стрелка рядом с игрой в разделе «Архив». Открывается только у того,
+      кому вы её дали.</p>
+      </div>
+      <div class="col mid"><div class="stagehost" id="hostPeriod"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" data-s="teams">
+    <div class="col one">
+      <h3>ДЕЛЕНИЕ НА КОМАНДЫ</h3>
+      <div class="arcinfo" id="tmInfo"></div>
+      <div class="schedpair">
+        <div class="field"><label>КОМАНД</label>
+          <select id="tmCount"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></div>
+        <div class="field"><label>ОТМЕЧЕНО</label><input id="tmPicked" readonly></div>
+      </div>
+      <div class="field"><label>РАЗМЕРЫ КОМАНД</label>
+        <select id="tmSizeMode"><option value="">поровну</option><option value="own">свои</option></select></div>
+      <div class="tmsizes hidden" id="tmSizes"></div>
+      <label class="check"><input type="checkbox" id="tmMix" checked> Смешивать опытных и новичков</label>
+      <button class="btn primary" id="btnTmSplit">Распределить</button>
+      <div id="tmResult"></div>
+
+      <h3 id="tmPlayingH">ИГРАЮТ</h3>
+      <div class="schedpair" style="margin-bottom:8px">
+        <button class="btn" id="btnTmOpen">Добавить игроков</button>
+        <button class="btn ghost" id="btnTmClear">Снять все отметки</button>
+      </div>
+      <div class="tmpicker hidden" id="tmPicker">
+        <div class="schedpair" style="margin-bottom:8px">
+          <button class="btn ghost" id="btnTmNew">Добавить новичка</button>
+          <button class="btn primary" id="btnTmDone">Готово</button>
+        </div>
+        <div class="field"><input id="tmSearch" placeholder="Имя игрока или новичка"></div>
+        <div class="plist" id="tmList"></div>
+      </div>
+      <div class="plist" id="tmPlaying"></div>
+
+      <h3>ПОЖЕЛАНИЯ</h3>
+      <div class="field"><label>ИГРОК</label><select id="tmWishA"></select></div>
+      <div class="schedpair">
+        <div class="field"><label>ХОЧЕТ</label><select id="tmWishType"><option value="together">играть вместе с</option><option value="apart">играть против</option></select></div>
+        <div class="field"><label>ИГРОК</label><select id="tmWishB"></select></div>
+      </div>
+      <button class="btn ghost" id="btnTmWish">Добавить пожелание</button>
+      <div id="tmWishes"></div>
+      <div class="field" style="margin-top:10px"><label>КОГДА ЛЮДЕЙ НЕ ПОРОВНУ, МЕНЬШАЯ КОМАНДА — У ИГРОКА</label>
+        <select id="tmSmall"></select></div>
+      <p class="hint">Сила игрока — средний рейтинг за игру по последним 10 играм, подтянутый к рейтингу новичка
+      (у кого игр мало, одна удачная или неудачная игра не решает), с поправкой на выигранные раунды за те же игры:
+      55% побед при двух командах — сила на десятую часть выше, 45% — на десятую ниже. У кого раундов мало, поправка
+      мягче; больше чем на пятую часть она силу не меняет. Цифра справа в строке игрока — его сила;
+      нажмите на неё, чтобы вписать свою (например, опытному новичку), пустое поле вернёт расчётную. Рейтинг новичка — средний рейтинг людей в их первой игре.
+      Кто сыграл от пяти игр, тот не слабее новичка: если по цифрам выходит меньше, сила поднимается до рейтинга новичка.
+      Команды получаются равными по числу людей (при нечётном — плюс-минус один) или своих размеров («Размеры команд» → «свои»).
+      «Распределить» каждый раз делит с нуля: приложение перебирает все возможные деления и берёт то, где сила команд ближе всего
+      (при очень большом числе людей — быстрый поиск). Сила команды — средняя с поправкой на численность: если людей не поровну,
+      у меньшей команды средняя должна быть выше. Ещё выравнивается треть лучших в каждой команде, чтобы лидеры не собрались вместе, и — по возможности —
+      состав по уровню игры, чтобы в одной команде не оказались двое самых опытных и одни новички (галочка «Смешивать
+      опытных и новичков»; снимите её, если разброс внутри команды не важен). Это пожелание, а не правило: если, например,
+      новички хотят играть вместе, оно уступает.
+      Пожелания учитываются, пока это возможно; «Другой вариант» даёт иное деление почти с тем же балансом.
+      Кружок слева в строке игрока — его команда: нажатием команды можно составить вручную. Пришли люди посреди игры —
+      отметьте их и нажмите «Добавить новых в команды»: приложение покажет, как разложить их, почти никого не перемещая
+      (без перемещений, с одним, с двумя), — выберите и нажмите «Применить». «Подровнять, сохранив команды» делает то же
+      для уже составленных команд. Если команда проигрывает, хоть по цифрам силы равны, — «Усилить» под ней предложит
+      одну-две перестановки, от «чуть сильнее» до «намного сильнее».</p>
+    </div>
+  </section>
+
+  <section class="sec" data-s="schedule">
+    <div class="col one">
+      <h3>РАСПИСАНИЕ ОТКРЫТЫХ ИГР</h3>
+      <div class="arcinfo" id="schedInfo">Загружаю расписание…</div>
+      <button class="btn primary" id="btnSchedNew">Добавить игру в расписание</button>
+
+      <div class="schedform hidden" id="schedForm">
+        <h3 id="schedFormTitle">НОВАЯ ИГРА</h3>
+        <div class="field"><label>ДАТА</label><input id="evDate" type="date"></div>
+        <div class="schedpair">
+          <div class="field"><label>НАЧАЛО</label><input id="evTime" type="time"></div>
+          <div class="field"><label>КОНЕЦ</label><input id="evEnd" type="time"></div>
+        </div>
+        <div class="field"><label>МЕСТО</label>
+          <select id="evPlace">
+            <option value="legendary">Legendary</option>
+            <option value="crystal-trout">Crystal Trout</option>
+            <option value="lego-city">Lego City</option>
+            <option value="other">Свой вариант</option>
+          </select>
+        </div>
+        <div class="field hidden" id="evPlaceOtherBox"><label>АДРЕС ИЛИ НАЗВАНИЕ МЕСТА</label><input id="evPlaceOther" placeholder="Пляж у площади Европы"></div>
+        <div class="schedpair">
+          <div class="field"><label>ЦЕНА С ЧЕЛОВЕКА, ₾</label><input id="evPrice" type="number" min="0" step="1" inputmode="numeric"></div>
+          <div class="field"><label>ВСЕГО МЕСТ</label><input id="evCapacity" type="number" min="0" step="1" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label>НАЗВАНИЕ</label><input id="evTitle" placeholder="Открытая игра"></div>
+        <div class="field"><label>ЗАМЕТКА</label><input id="evNote" placeholder="Трансфер от площади Европы в 13:15"></div>
+        <div class="field"><label>ССЫЛКА ДЛЯ ЗАПИСИ</label><input id="evLink" type="url" inputmode="url" placeholder="https://t.me/Batumilazer"></div>
+        <button class="btn primary" id="btnEvSave">Сохранить</button>
+        <button class="btn" id="btnEvDup">Дублировать на следующую неделю</button>
+        <button class="btn ghost" id="btnEvCancel">Отменить игру</button>
+        <button class="btn ghost" id="btnEvDel">Удалить</button>
+        <button class="btn ghost" id="btnEvClose">Закрыть</button>
+      </div>
+
+      <div class="schedlist" id="schedList"></div>
+      <button class="btn ghost hidden" id="btnSchedPast">Показать прошедшие</button>
+      <p class="hint">Расписание видят все: сайт клуба показывает 4 ближайшие игры, страница игроков —
+      тоже. Записи онлайн нет: люди пишут в Телеграм, а здесь кнопками +1 и −1 меняются
+      счётчики «записались» и «думают». Изменения сохраняются сразу.</p>
+    </div>
+  </section>
+
+</div>
+
+<button class="fab" id="fabPng">Скачать PNG</button>
+
+<nav class="bottomnav">
+  <button class="nav on" data-s="home"><i>⌂</i>Главная</button>
+  <button class="nav" data-s="players"><i>◉</i>Игроки</button>
+  <button class="nav" data-s="arc"><i>▤</i>Архив</button>
+  <button class="nav" data-s="period"><i>▲</i>Период</button>
+  <button class="nav" data-s="schedule"><i>◷</i>Расписание</button>
+</nav>
+
+<datalist id="medalNames"></datalist>
+<datalist id="modeNames"></datalist>
+<input type="file" id="inJson" accept=".json,application/json" hidden>
+<input type="file" id="inXlsx" accept=".xlsx,.xls" hidden>
+<input type="file" id="inPdf" accept=".pdf" hidden>
+<input type="file" id="inArc" accept=".json" hidden>
+<input type="file" id="inPhoto1" accept="image/*" hidden>
+<input type="file" id="inProfilePhoto" accept="image/*" hidden>
+<input type="file" id="inLogo" accept="image/*" hidden>
+<div class="toast" id="toast"></div>
+<div class="drop" id="drop">Отпустите фото — оно встанет в карточку</div>
+
+<script src="runtime.js"></script>
+<script src="firebase-config.js"></script>
+<script src="core.js"></script>
+<script src="analysis.js"></script>
+<script src="storage.js"></script>
+<script src="assets.js"></script>
+<script src="renderer.js"></script>
+<script src="sync.js"></script>
+<script src="editor-ui.js"></script>
+<script src="editor.js"></script>
+<script src="schedule.js"></script>
+<script src="teams.js"></script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+{
+ "format": "ltclub-game",
+ "version": 2,
+ "generator": "Лазертаг Статистика 0.8",
+ "gameId": "11111111-2222-3333-4444-555555555555",
+ "title": "Игра от 11.10.2026 12:00",
+ "created": 1791970858315,
+ "start": 1791705600000,
+ "end": 1791712755300,
+ "startKnown": true,
+ "durationMin": 119,
+ "teams": [
+  {
+   "id": 0,
+   "color": "red",
+   "name": "Красная",
+   "hex": "#E75735",
+   "players": 2
+  },
+  {
+   "id": 3,
+   "color": "green",
+   "name": "Зелёная",
+   "hex": "#A2C33E",
+   "players": 2
+  }
+ ],
+ "names": {},
+ "rifles": [
+  {
+   "mac": "AA:00:1",
+   "id": 25,
+   "team": 0,
+   "maxHp": 100,
+   "damage": 15,
+   "weapon": "Штурмовая винтовка",
+   "weaponType": 1
+  },
+  {
+   "mac": "AA:00:2",
+   "id": 43,
+   "team": 3,
+   "maxHp": 100,
+   "damage": 15,
+   "weapon": "Пулемёт",
+   "weaponType": 2
+  },
+  {
+   "mac": "AA:00:3",
+   "id": 44,
+   "team": 3,
+   "maxHp": 100,
+   "damage": 15,
+   "weapon": "Пистолет-пулемёт",
+   "weaponType": 3
+  },
+  {
+   "mac": "AA:00:4",
+   "id": 42,
+   "team": 0,
+   "maxHp": 100,
+   "damage": 15,
+   "weapon": "Штурмовая винтовка",
+   "weaponType": 1
+  }
+ ],
+ "rounds": [
+  {
+   "number": 0,
+   "title": "Пристрелка",
+   "warmup": true,
+   "ffa": false,
+   "offsetMin": 0,
+   "durationMin": 5,
+   "players": [
+    {
+     "key": "AA:00:1",
+     "id": 25,
+     "team": 0,
+     "color": "red",
+     "name": "Близ",
+     "read": true,
+     "rating": 10,
+     "accuracy": 20,
+     "shots": 10,
+     "hits": 2,
+     "kills": 0,
+     "deaths": 0,
+     "damageDealt": 30,
+     "overkill": 0,
+     "damageTaken": 15,
+     "wounds": 1,
+     "friendlyHits": 0,
+     "friendlyDamage": 0,
+     "friendlyKills": 0,
+     "revives": 0,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {
+      "AA:00:2": 2
+     },
+     "hitsFrom": {
+      "AA:00:2": 1
+     },
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "number": 1,
+   "title": "Командный бой",
+   "warmup": false,
+   "ffa": false,
+   "offsetMin": 5,
+   "durationMin": 60,
+   "players": [
+    {
+     "key": "AA:00:1",
+     "id": 25,
+     "team": 0,
+     "color": "red",
+     "name": "Близ",
+     "read": true,
+     "rating": 80,
+     "accuracy": 24.3,
+     "shots": 500,
+     "hits": 120,
+     "kills": 20,
+     "deaths": 5,
+     "damageDealt": 1700,
+     "overkill": 100,
+     "damageTaken": 600,
+     "wounds": 40,
+     "friendlyHits": 2,
+     "friendlyDamage": 165,
+     "friendlyKills": 0,
+     "revives": 5,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {
+      "AA:00:2": 70,
+      "AA:00:3": 50
+     },
+     "hitsFrom": {
+      "AA:00:2": 40
+     },
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      0
+     ],
+     "bestStreak": 4,
+     "flagCaptures": 5,
+     "flagDeliveries": 2
+    },
+    {
+     "key": "AA:00:2",
+     "id": 7,
+     "team": 1,
+     "color": "green",
+     "name": "Михста",
+     "read": true,
+     "rating": 70,
+     "accuracy": 20.0,
+     "shots": 400,
+     "hits": 80,
+     "kills": 12,
+     "deaths": 8,
+     "damageDealt": 1200,
+     "overkill": 100,
+     "damageTaken": 900,
+     "wounds": 40,
+     "friendlyHits": 2,
+     "friendlyDamage": 50,
+     "friendlyKills": 2,
+     "revives": 5,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {
+      "AA:00:1": 40
+     },
+     "hitsFrom": {
+      "AA:00:1": 70
+     },
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      1
+     ],
+     "bestStreak": 3,
+     "flagCaptures": 2,
+     "flagDeliveries": 2
+    },
+    {
+     "key": "AA:00:3",
+     "id": 44,
+     "team": 1,
+     "color": "green",
+     "name": "",
+     "read": true,
+     "rating": 0,
+     "accuracy": 0,
+     "shots": 0,
+     "hits": 0,
+     "kills": 0,
+     "deaths": 3,
+     "damageDealt": 0,
+     "overkill": 100,
+     "damageTaken": 750,
+     "wounds": 40,
+     "friendlyHits": 2,
+     "friendlyDamage": 0,
+     "friendlyKills": 0,
+     "revives": 5,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {},
+     "hitsFrom": {
+      "AA:00:1": 50
+     },
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      1
+     ],
+     "bestStreak": 0,
+     "flagCaptures": 0,
+     "flagDeliveries": 0
+    }
+   ],
+   "firstBlood": {
+    "by": "AA:00:2",
+    "to": "AA:00:1",
+    "secFromRoundStart": 95
+   }
+  },
+  {
+   "number": 2,
+   "title": "Каждый сам за себя",
+   "warmup": false,
+   "ffa": true,
+   "offsetMin": 65,
+   "durationMin": 54,
+   "players": [
+    {
+     "key": "AA:00:1",
+     "id": 25,
+     "team": 0,
+     "color": "red",
+     "name": "Близ",
+     "read": true,
+     "rating": 40,
+     "accuracy": 24.0,
+     "shots": 200,
+     "hits": 48,
+     "kills": 8,
+     "deaths": 4,
+     "damageDealt": 700,
+     "overkill": 100,
+     "damageTaken": 500,
+     "wounds": 40,
+     "friendlyHits": 2,
+     "friendlyDamage": 0,
+     "friendlyKills": 0,
+     "revives": 5,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {
+      "AA:00:2": 28
+     },
+     "hitsFrom": {
+      "AA:00:2": 33
+     },
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      0
+     ],
+     "bestStreak": 2,
+     "flagCaptures": 3,
+     "flagDeliveries": 1
+    },
+    {
+     "key": "AA:00:2",
+     "id": 7,
+     "team": 1,
+     "color": "green",
+     "name": "Михста",
+     "read": true,
+     "rating": 35,
+     "accuracy": 18.0,
+     "shots": 200,
+     "hits": 36,
+     "kills": 6,
+     "deaths": 5,
+     "damageDealt": 540,
+     "overkill": 100,
+     "damageTaken": 600,
+     "wounds": 40,
+     "friendlyHits": 2,
+     "friendlyDamage": 150,
+     "friendlyKills": 0,
+     "revives": 5,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {
+      "AA:00:1": 33
+     },
+     "hitsFrom": {
+      "AA:00:1": 28
+     },
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      1
+     ],
+     "bestStreak": 2,
+     "flagCaptures": 1,
+     "flagDeliveries": 1
+    }
+   ],
+   "firstBlood": {
+    "by": "AA:00:1",
+    "to": "AA:00:2",
+    "secFromRoundStart": 40
+   }
+  },
+  {
+   "number": 3,
+   "title": "Раунд 3",
+   "warmup": false,
+   "ffa": false,
+   "offsetMin": 70,
+   "durationMin": 10,
+   "players": [
+    {
+     "key": "AA:00:1",
+     "id": 25,
+     "team": 0,
+     "color": "red",
+     "name": "Близ",
+     "read": true,
+     "rating": 20,
+     "accuracy": 20.0,
+     "shots": 100,
+     "hits": 20,
+     "kills": 2,
+     "deaths": 0,
+     "damageDealt": 300,
+     "overkill": 100,
+     "damageTaken": 150,
+     "wounds": 40,
+     "friendlyHits": 2,
+     "friendlyDamage": 0,
+     "friendlyKills": 0,
+     "revives": 5,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {
+      "AA:00:2": 20
+     },
+     "hitsFrom": {},
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      0
+     ],
+     "bestStreak": 2,
+     "flagCaptures": 0,
+     "flagDeliveries": 0,
+     "adminDeaths": 1
+    },
+    {
+     "key": "AA:00:2",
+     "id": 7,
+     "team": 1,
+     "color": "green",
+     "name": "Михста",
+     "read": true,
+     "rating": 10,
+     "accuracy": 15.0,
+     "shots": 80,
+     "hits": 12,
+     "kills": 0,
+     "deaths": 1,
+     "damageDealt": 180,
+     "overkill": 100,
+     "damageTaken": 300,
+     "wounds": 40,
+     "friendlyHits": 2,
+     "friendlyDamage": 0,
+     "friendlyKills": 0,
+     "revives": 5,
+     "heals": 0,
+     "ammo": 0,
+     "hitsTo": {},
+     "hitsFrom": {
+      "AA:00:1": 20
+     },
+     "killsOf": {},
+     "killedBy": {},
+     "teamsPlayed": [
+      1
+     ],
+     "bestStreak": 0,
+     "flagCaptures": 0,
+     "flagDeliveries": 0,
+     "adminDeaths": 0
+    }
+   ],
+   "firstBlood": {
+    "by": "AA:00:1",
+    "to": "AA:00:3",
+    "secFromRoundStart": 30
+   }
+  }
+ ],
+ "totalExcludesWarmup": true,
+ "total": [
+  {
+   "key": "AA:00:1",
+   "id": 25,
+   "team": 0,
+   "color": "red",
+   "name": "Близ",
+   "read": true,
+   "weapon": "Штурмовая винтовка",
+   "weaponType": 1,
+   "damagePerHit": 15,
+   "damagePerHitFrom": "rifle",
+   "rating": 120,
+   "accuracy": 23.5,
+   "shots": 800,
+   "hits": 188,
+   "kills": 30,
+   "deaths": 9,
+   "damageDealt": 2700,
+   "overkill": 300,
+   "damageTaken": 1250,
+   "wounds": 120,
+   "friendlyHits": 6,
+   "friendlyDamage": 165,
+   "friendlyKills": 0,
+   "revives": 15,
+   "heals": 0,
+   "ammo": 0,
+   "hitsTo": {
+    "AA:00:2": 118,
+    "AA:00:3": 50
+   },
+   "hitsFrom": {
+    "AA:00:2": 73
+   },
+   "killsOf": {},
+   "killedBy": {},
+   "teamsPlayed": [
+    0
+   ],
+   "flagCaptures": 8,
+   "flagDeliveries": 3,
+   "bestStreak": 4,
+   "adminDeaths": 1,
+   "deathsNoKiller": 0
+  },
+  {
+   "key": "AA:00:2",
+   "id": 43,
+   "team": 3,
+   "color": "green",
+   "name": "Михста",
+   "read": true,
+   "weapon": "Пулемёт",
+   "weaponType": 2,
+   "damagePerHit": 15,
+   "damagePerHitFrom": "rifle",
+   "rating": 90,
+   "accuracy": 18.8,
+   "shots": 680,
+   "hits": 128,
+   "kills": 18,
+   "deaths": 14,
+   "damageDealt": 1920,
+   "overkill": 300,
+   "damageTaken": 1800,
+   "wounds": 120,
+   "friendlyHits": 6,
+   "friendlyDamage": 200,
+   "friendlyKills": 2,
+   "revives": 15,
+   "heals": 0,
+   "ammo": 0,
+   "hitsTo": {
+    "AA:00:1": 73
+   },
+   "hitsFrom": {
+    "AA:00:1": 118
+   },
+   "killsOf": {},
+   "killedBy": {},
+   "teamsPlayed": [
+    3
+   ],
+   "flagCaptures": 3,
+   "flagDeliveries": 3,
+   "bestStreak": 3,
+   "adminDeaths": 0,
+   "deathsNoKiller": 0
+  },
+  {
+   "key": "AA:00:3",
+   "id": 44,
+   "team": 3,
+   "color": "green",
+   "name": "",
+   "read": true,
+   "weapon": "Пистолет-пулемёт",
+   "weaponType": 3,
+   "damagePerHit": 15,
+   "damagePerHitFrom": "rifle",
+   "rating": 0,
+   "accuracy": 0,
+   "shots": 0,
+   "hits": 0,
+   "kills": 0,
+   "deaths": 0,
+   "damageDealt": 0,
+   "overkill": 0,
+   "damageTaken": 0,
+   "wounds": 0,
+   "friendlyHits": 0,
+   "friendlyDamage": 0,
+   "friendlyKills": 0,
+   "revives": 0,
+   "heals": 0,
+   "ammo": 0,
+   "hitsTo": {},
+   "hitsFrom": {},
+   "killsOf": {},
+   "killedBy": {},
+   "teamsPlayed": [],
+   "flagCaptures": 0,
+   "flagDeliveries": 0,
+   "bestStreak": 0,
+   "deathsNoKiller": 0,
+   "adminDeaths": 0
+  },
+  {
+   "key": "AA:00:4",
+   "id": 42,
+   "team": 0,
+   "color": "red",
+   "name": "Гость",
+   "read": false,
+   "weapon": "Штурмовая винтовка",
+   "weaponType": 1,
+   "damagePerHit": 15,
+   "damagePerHitFrom": "victim",
+   "rating": 200,
+   "accuracy": 0,
+   "shots": 0,
+   "hits": 4,
+   "kills": 2,
+   "deaths": 0,
+   "damageDealt": 60,
+   "overkill": 0,
+   "damageTaken": 0,
+   "wounds": 0,
+   "friendlyHits": 0,
+   "friendlyDamage": 0,
+   "friendlyKills": 0,
+   "revives": 0,
+   "heals": 0,
+   "ammo": 0,
+   "hitsTo": {
+    "AA:00:2": 4
+   },
+   "hitsFrom": {},
+   "killsOf": {
+    "AA:00:2": 2
+   },
+   "killedBy": {},
+   "teamsPlayed": [
+    0
+   ],
+   "flagCaptures": 0,
+   "flagDeliveries": 0,
+   "bestStreak": 0
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function host() {
+      return request.auth != null && exists(/databases/$(database)/documents/hosts/$(request.auth.uid));
+    }
+    match /hosts/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+    match /games/{id} {
+      allow read: if true;
+      allow write: if host();
+    }
+    match /private/{id} {
+      // A private link is a bearer link: anyone holding it can view one game.
+      allow get: if true;
+      allow list, write: if host();
+    }
+    match /players/{id} {
+      allow read: if true;
+      allow write: if host();
+    }
+    match /rounds/{id} {
+      // Подробности раунда читаются по ссылке на игру, как и сама игра.
+      allow get: if true;
+      allow list, write: if host();
+    }
+    match /photos/{id} {
+      allow get: if true;
+      allow list, write: if host();
+    }
+    match /events/{id} {
+      // Расписание открытых игр. Именно read (get + list): сайт клуба читает список через REST.
+      allow read: if true;
+      allow write: if host();
+    }
+  }
+}
